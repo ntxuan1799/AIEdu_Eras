@@ -4,10 +4,10 @@ One file, one function per step. Run a step by name:
   python 03_classification.py <step> [arguments of that step]
 
 Steps:
-  classify_rule_based          Rule-based first pass for the 3-way classification, using OpenAlex's own  (was classify_rule_based.py)
-  finalize_classification      Final consolidation pass:  (was finalize_classification.py)
-  classify_target              Classify each paper's "target object" (who/what the proposed system or  (was classify_target.py)
-  assign_target_labels           (was assign_target_labels.py)
+  classify_rule_based          Rule-based first pass for the 3-way classification, using OpenAlex's own
+  finalize_classification      Final consolidation pass:
+  classify_target              Classify each paper's "target object" (who/what the proposed system or
+  assign_target_labels         Write the application-target labels into semantic_map_data.json.
 """
 import sys
 

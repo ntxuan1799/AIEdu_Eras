@@ -4,15 +4,15 @@ One file, one function per step. Run a step by name:
   python 02_cleaning_enrichment.py <step> [arguments of that step]
 
 Steps:
-  check_duplicates             Duplicate-detection pass over aied_papers.csv. Checks, from strictest/safest  (was check_duplicates.py)
-  apply_dedup_and_cleanup      Apply the two decisions confirmed with the user:  (was apply_dedup_and_cleanup.py)
-  strip_html_tags              Strip literal HTML markup (<i>, <sup>, <h3>, etc.) from title/abstract,  (was strip_html_tags.py)
-  clean_text_and_format        Preprocessing pass on aied_papers.csv ahead of downstream LLM/classification/  (was clean_text_and_format.py)
-  enrich_fields                Backfill missing doi / first_author / all_authors / abstract in aied_papers.csv  (was enrich_fields.py)
-  enrich_country               Add country-of-research columns to aied_papers.csv using OpenAlex's per-  (was enrich_country.py)
-  retry_missing_country          (was retry_missing_country.py)
-  add_country_names            Add human-readable country name columns alongside the existing ISO  (was add_country_names.py)
-  build_quartile_lookup        Build a venue-name -> SJR best-quartile lookup from the SCImago Journal Rank  (was build_quartile_lookup.py)
+  check_duplicates             Duplicate-detection pass over aied_papers.csv. Checks, from strictest/safest
+  apply_dedup_and_cleanup      Apply the two decisions confirmed with the user:
+  strip_html_tags              Strip literal HTML markup (<i>, <sup>, <h3>, etc.) from title/abstract,
+  clean_text_and_format        Preprocessing pass on aied_papers.csv ahead of downstream LLM/classification/
+  enrich_fields                Backfill missing doi / first_author / all_authors / abstract in aied_papers.csv
+  enrich_country               Add country-of-research columns to aied_papers.csv using OpenAlex's per-
+  retry_missing_country        Retry the OpenAlex country lookup for records left without a country.
+  add_country_names            Add human-readable country name columns alongside the existing ISO
+  build_quartile_lookup        Build a venue-name -> SJR best-quartile lookup from the SCImago Journal Rank
 """
 import os
 import sys

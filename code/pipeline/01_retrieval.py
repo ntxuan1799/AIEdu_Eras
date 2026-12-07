@@ -4,17 +4,17 @@ One file, one function per step. Run a step by name:
   python 01_retrieval.py <step> [arguments of that step]
 
 Steps:
-  scrape_aied                  Scrape AI-in-Education literature from OpenAlex (1950-2026) across several keyword queries.  (was scrape_aied.py)
-  filter                         (was filter.py)
-  concepts                       (was concepts.py)
-  inspect_corpus                 (was inspect_corpus.py)
-  scrape_foundational          Scrape the 1945-1964 conceptual-foundations period separately: these predate the term  (was scrape_foundational.py)
-  inspect_foundational           (was inspect_foundational.py)
-  add_foundational               (was add_foundational.py)
-  fetch_foundational_refs        (was fetch_foundational_refs.py)
-  backfill_foundational_ids    Backfill openalex_id for 7 confidently-matched foundational papers that were  (was backfill_foundational_ids.py)
-  patch_turing_id                (was patch_turing_id.py)
-  add_education_innovation     Extend aied_papers.csv with:  (was add_education_innovation.py)
+  scrape_aied                  Scrape AI-in-Education literature from OpenAlex (1950-2026) across several keyword queries.
+  filter                       Exploratory first filter on OpenAlex concepts and title words (superseded by 03 classify_rule_based).
+  concepts                     Diagnostic: count OpenAlex concepts in the output of filter.
+  inspect_corpus               Diagnostic: print year and venue distributions of the retrieved records.
+  scrape_foundational          Scrape the 1945-1964 conceptual-foundations period separately: these predate the term
+  inspect_foundational         Diagnostic: list the foundational-period candidates by year.
+  add_foundational             Append the 13 curated foundational works (1950-1964) to aied_papers.csv.
+  fetch_foundational_refs      Fetch the reference lists of the foundational works for the citation network.
+  backfill_foundational_ids    Backfill openalex_id for 7 confidently-matched foundational papers that were
+  patch_turing_id              One-off fix: give Turing (1950) its OpenAlex ID in the derived map files.
+  add_education_innovation     Extend aied_papers.csv with:
 """
 import os
 import sys

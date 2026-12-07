@@ -4,13 +4,13 @@ One file, one function per step. Run a step by name:
   python 04_topics_maps_timeline.py <step> [arguments of that step]
 
 Steps:
-  cluster_topics               Topic discovery: cluster the existing 2D UMAP layout (already computed for  (was cluster_topics.py)
-  assign_topic_labels          Apply human-readable topic labels to the HDBSCAN clusters (read from  (was assign_topic_labels.py)
-  build_semantic_map           Build a 2D semantic map of high-quality (Q1/Q2) AI/Tech/Education research:  (was build_semantic_map.py)
-  build_citation_network       Build the node+edge data for a citation-network visualization: which papers  (was build_citation_network.py)
-  check_citation_density       Feasibility check: fetch referenced_works for the high-quality (Q1/Q2,  (was check_citation_density.py)
-  build_timeline_data            (was build_timeline_data.py)
-  build_artifact                 (was build_artifact.py)
+  cluster_topics               Topic discovery: cluster the existing 2D UMAP layout (already computed for
+  assign_topic_labels          Apply human-readable topic labels to the HDBSCAN clusters (read from
+  build_semantic_map           Build a 2D semantic map of high-quality (Q1/Q2) AI/Tech/Education research:
+  build_citation_network       Build the node+edge data for a citation-network visualization: which papers
+  check_citation_density       Feasibility check: fetch referenced_works for the high-quality (Q1/Q2,
+  build_timeline_data          Count records per year and track (timeline_data.json).
+  build_artifact               Build the interactive semantic map page from figures/semantic_map_template.html.
 """
 import os
 import sys

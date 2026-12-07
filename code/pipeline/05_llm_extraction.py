@@ -4,12 +4,12 @@ One file, one function per step. Run a step by name:
   python 05_llm_extraction.py <step> [arguments of that step]
 
 Steps:
-  select_extraction_batch      Select a batch of papers from aied_papers.json for the proposal/AI-technique  (was select_extraction_batch.py)
-  fetch_pdfs                   Resolve an open-access PDF for each paper in extraction_batch.json and download it.  (was fetch_pdfs.py)
-  extract_text_docling         Run Docling over each downloaded PDF, detect sections (Abstract, Introduction,  (was extract_text_docling.py)
-  extract_llm                  Run two specialized Qwen3-8B (Ollama) calls per paper:  (was extract_llm.py)
-  watch_progress               Live progress monitor for the extraction pipeline. Run this in a separate terminal  (was watch_progress.py)
-  apply_extraction_results     Merge llm_extractions.json into aied_papers.json / aied_papers.csv, adding the  (was apply_extraction_results.py)
+  select_extraction_batch      Select a batch of papers from aied_papers.json for the proposal/AI-technique
+  fetch_pdfs                   Resolve an open-access PDF for each paper in extraction_batch.json and download it.
+  extract_text_docling         Run Docling over each downloaded PDF, detect sections (Abstract, Introduction,
+  extract_llm                  Run two specialized Qwen3-8B (Ollama) calls per paper:
+  watch_progress               Live progress monitor for the extraction pipeline. Run this in a separate terminal
+  apply_extraction_results     Merge llm_extractions.json into aied_papers.json / aied_papers.csv, adding the
 """
 import os
 import sys

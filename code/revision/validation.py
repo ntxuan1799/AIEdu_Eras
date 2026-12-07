@@ -8,8 +8,8 @@ One file, one function per step. Run a step by name:
   python validation.py <step> [arguments of that step]
 
 Steps:
-  sample                       Section 3: classifier branch counts, and the stratified 20% validation sample (blind file + key).  (was s3_validation_sample.py)
-  check                        Validate automated labels against the human-coded 20% sample.  (was validate.py)
+  sample                       Section 3: classifier branch counts, and the stratified 20% validation sample (blind file + key).
+  check                        Validate automated labels against the human-coded 20% sample.
   background                   Check the enabling-technology background flag against the 65 era milestones.
 """
 import re
