@@ -3,7 +3,7 @@ Read ONLY the paper text below and extract each field of the research proposal.
 
 Critical rules:
 - Base every field strictly on what the text below actually says. The paper title is
-  given for context only -- never use it to guess or infer content that is not
+  given for context only - never use it to guess or infer content that is not
   explicitly present in the text.
 - If a field is not clearly discussed in the text, you MUST leave it null. A null
   field is the correct, expected output when the information isn't there -- do not
