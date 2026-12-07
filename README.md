@@ -33,7 +33,7 @@ Adjacent periods share their boundary year, and a study from a boundary year cou
 | Path | Contents |
 |---|---|
 | `docs/index.html` | The interactive dashboard (served by GitHub Pages). |
-| `data/search_phrases.csv` | Search phrases by strand, with the records each phrase contributed at every stage. |
+| `data/search_phrases.csv` | The 35 search phrases of the three searches (34 unique: "computer assisted instruction" is in two), with the years searched and the records each phrase contributed at every stage. For the foundational search it gives the works selected by hand from each phrase's results. |
 | `data/included_studies.csv` | The 3,268 included studies (see the data dictionary below). |
 | `data/excluded_records.csv` | The 2,780 de-duplicated records that were screened out, with the reason. |
 | `data/milestones.csv` | The 65 milestone works that define the eras: lane, year, short name and source. |
@@ -46,6 +46,7 @@ Adjacent periods share their boundary year, and a study from a boundary year cou
 | `validation/validation_allocation.csv` | Number of studies sampled per era. |
 | `outputs/figures/` | Every figure as PDF and PNG, with the data behind each one in `source_data/`. `fig_milestones_timeline` is the milestones timeline. |
 | `outputs/tables/` | The data behind each table, as CSV. The search-phrase table is `data/search_phrases.csv`. |
+| `supplementary/PRISMA-ScR_checklist.pdf` | The completed PRISMA-ScR checklist (Tricco et al., 2018). |
 
 ## Data dictionary: `included_studies.csv`
 
@@ -89,7 +90,7 @@ Running a file without a step name lists its steps.
 
 Run the steps in this order. Steps marked *diagnostic* only print reports. Steps marked *one-off* patched a specific problem in the original run, and a fresh run does not need them.
 
-1. `01_retrieval.py`: `scrape_aied` (round 1 phrases), then `02_cleaning_enrichment.py build_quartile_lookup`, then `add_education_innovation` (round 2 phrases, plus the SJR quartile of every record, which needs that lookup), `scrape_foundational`, `add_foundational`, `fetch_foundational_refs`. One-off: `backfill_foundational_ids`, `patch_turing_id`. Diagnostic: `filter`, `concepts`, `inspect_corpus`, `inspect_foundational`.
+1. `01_retrieval.py`: `scrape_aied` (main AI in education search), then `02_cleaning_enrichment.py build_quartile_lookup`, then `add_education_innovation` (education-innovation search, plus the SJR quartile of every record, which needs that lookup), `scrape_foundational`, `add_foundational`, `fetch_foundational_refs`. One-off: `backfill_foundational_ids`, `patch_turing_id`. Diagnostic: `filter`, `concepts`, `inspect_corpus`, `inspect_foundational`.
 2. `02_cleaning_enrichment.py`: `check_duplicates` (writes the duplicate report), `apply_dedup_and_cleanup`, `strip_html_tags`, `clean_text_and_format`, `enrich_fields`, `enrich_country`, `retry_missing_country`, `add_country_names`.
 3. `03_classification.py`: `classify_rule_based`, `finalize_classification`, `classify_target`.
 4. `04_topics_maps_timeline.py`: `build_semantic_map`, `cluster_topics`, `assign_topic_labels`, then `03_classification.py assign_target_labels`, then `build_citation_network`, `build_timeline_data`, `build_artifact`. Diagnostic: `check_citation_density`.
@@ -97,9 +98,11 @@ Run the steps in this order. Steps marked *diagnostic* only print reports. Steps
 
 After the pipeline, run the analysis scripts from inside `code/revision/`: `python s1_topics.py`, `python s4_descriptives.py`, `python s5_diagnostics.py`, then `python validation.py check`. Do not run `validation.py sample`: it drew the fixed validation sample and would draw it again. `dashboard.py` rebuilds `docs/index.html`, and it also needs the paper's reference list, which is not in this repository.
 
-### Year limits
+### Search limits
 
-The OpenAlex queries cover 1950–2026. Some 2026 records were retrieved, but none is among the included studies, which run from 1950 to 2025. The foundational works were searched separately, over 1945–1964, because they predate the term "AI in education" and the phrase queries miss them. The 13 works added by hand date from 1950 to 1964.
+The review covers 1950–2025. The main AI in education search (15 phrases) and the education-innovation search (10 phrases) queried OpenAlex over 1950–2026 and kept up to 300 records per phrase (three pages of 100). Together they returned the 6,112 records. Some 2026 records were retrieved, but none is among the included studies, which run from 1950 to 2025.
+
+The foundational search was run separately, over 1945–1964, because this early work predates the term "AI in education" and the main phrases miss it. Its 10 phrases kept up to 200 records per phrase (two pages of 100). These candidates did not enter the screening stages. Instead, 8 works were selected from them by hand and 5 more were added by hand; two of these (the Dartmouth proposal and Crowder, 1959) are not indexed in OpenAlex. These 13 works date from 1950 to 1964.
 
 ## What is not included
 

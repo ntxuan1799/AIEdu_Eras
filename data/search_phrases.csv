@@ -1,28 +1,38 @@
-Strand,Search phrase,Records first retrieved by phrase,After de-duplication,After relevance screening,In final corpus,% of retrieved in final corpus
-Round 1,artificial intelligence in education,300,283,281,164,54.7
-Round 1,AI in education,264,257,256,158,59.8
-Round 1,machine learning in education,268,267,266,176,65.7
-Round 1,intelligent tutoring system,296,293,293,155,52.4
-Round 1,adaptive learning system,294,289,283,176,59.9
-Round 1,educational data mining,296,294,294,113,38.2
-Round 1,learning analytics,275,271,271,171,62.2
-Round 1,generative AI education,206,202,192,139,67.5
-Round 1,large language model education,269,264,217,149,55.4
-Round 1,chatbot education learning,217,217,194,129,59.4
-Round 1,innovation in education artificial intelligence,193,192,120,87,45.1
-Round 1,deep learning education,230,229,229,163,70.9
-Round 1,natural language processing education,178,177,140,84,47.2
-Round 1,computer assisted instruction,299,294,293,180,60.2
-Round 1,AI teaching,202,200,195,120,59.4
-Round 2,educational innovation,298,294,290,150,50.3
-Round 2,innovation in education,280,279,272,142,50.7
-Round 2,pedagogical innovation,288,281,281,118,41.0
-Round 2,disruptive innovation in education,230,228,159,85,37.0
-Round 2,innovative teaching practices,274,274,265,137,50.0
-Round 2,technology-enhanced learning innovation,204,202,140,114,55.9
-Round 2,digital innovation in education,186,186,143,77,41.4
-Round 2,innovation diffusion higher education,200,200,132,87,43.5
-Round 2,innovation in teacher education,177,175,172,91,51.4
-Round 2,STEM education innovation,188,187,172,100,53.2
-Manual,Foundational works (13 curated records),13,13,13,3,23.1
-Total,,6125,6048,5563,3268,53.4
+Strand,Search phrase,Years searched,Records first retrieved by phrase,After de-duplication,After relevance screening,In final corpus,% of retrieved in final corpus,Foundational works selected by hand
+Main AI in education search,artificial intelligence in education,1950–2026,300,283,281,164,54.7,
+Main AI in education search,AI in education,1950–2026,264,257,256,158,59.8,
+Main AI in education search,machine learning in education,1950–2026,268,267,266,176,65.7,
+Main AI in education search,intelligent tutoring system,1950–2026,296,293,293,155,52.4,
+Main AI in education search,adaptive learning system,1950–2026,294,289,283,176,59.9,
+Main AI in education search,educational data mining,1950–2026,296,294,294,113,38.2,
+Main AI in education search,learning analytics,1950–2026,275,271,271,171,62.2,
+Main AI in education search,generative AI education,1950–2026,206,202,192,139,67.5,
+Main AI in education search,large language model education,1950–2026,269,264,217,149,55.4,
+Main AI in education search,chatbot education learning,1950–2026,217,217,194,129,59.4,
+Main AI in education search,innovation in education artificial intelligence,1950–2026,193,192,120,87,45.1,
+Main AI in education search,deep learning education,1950–2026,230,229,229,163,70.9,
+Main AI in education search,natural language processing education,1950–2026,178,177,140,84,47.2,
+Main AI in education search,computer assisted instruction,1950–2026,299,294,293,180,60.2,
+Main AI in education search,AI teaching,1950–2026,202,200,195,120,59.4,
+Education-innovation search,educational innovation,1950–2026,298,294,290,150,50.3,
+Education-innovation search,innovation in education,1950–2026,280,279,272,142,50.7,
+Education-innovation search,pedagogical innovation,1950–2026,288,281,281,118,41.0,
+Education-innovation search,disruptive innovation in education,1950–2026,230,228,159,85,37.0,
+Education-innovation search,innovative teaching practices,1950–2026,274,274,265,137,50.0,
+Education-innovation search,technology-enhanced learning innovation,1950–2026,204,202,140,114,55.9,
+Education-innovation search,digital innovation in education,1950–2026,186,186,143,77,41.4,
+Education-innovation search,innovation diffusion higher education,1950–2026,200,200,132,87,43.5,
+Education-innovation search,innovation in teacher education,1950–2026,177,175,172,91,51.4,
+Education-innovation search,STEM education innovation,1950–2026,188,187,172,100,53.2,
+Foundational search,machine intelligence,1945–1964,,,,,,2
+Foundational search,computing machinery and intelligence,1945–1964,,,,,,1
+Foundational search,artificial intelligence,1945–1964,,,,,,3
+Foundational search,programmed instruction teaching machine,1945–1964,,,,,,0
+Foundational search,teaching machine,1945–1964,,,,,,1
+Foundational search,automated instruction,1945–1964,,,,,,0
+Foundational search,intrinsic programming branching,1945–1964,,,,,,0
+Foundational search,computer assisted instruction,1945–1964,,,,,,0
+Foundational search,PLATO teaching system,1945–1964,,,,,,0
+Foundational search,taxonomy of educational objectives,1945–1964,,,,,,1
+Foundational works added by hand,Foundational works (13 curated records),1950–1964,13,13,13,3,23.1,"13 (8 from the phrases above, 5 added by hand)"
+Total,35 phrases (34 unique),,6125,6048,5563,3268,53.4,13
