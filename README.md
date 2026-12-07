@@ -41,7 +41,6 @@ Adjacent periods share their boundary year, and a study from a boundary year cou
 | `code/pipeline/` | The pipeline, one file per stage. |
 | `code/revision/` | Analysis scripts for the figures, tables, validation sample and dashboard. |
 | `code/prompts/` | The prompts for the LLM extraction, and the anchor sentences for the application-target classifier. |
-| `code/figures/` | The page template that `04_topics_maps_timeline.py build_artifact` fills in. |
 | `validation/validation_sample.csv` | The 654 studies drawn for manual validation (20% of the included studies, stratified by era, random seed 42). |
 | `validation/validation_allocation.csv` | Number of studies sampled per era. |
 | `outputs/figures/` | Every figure as PDF and PNG, with the data behind each one in `source_data/`. `fig_milestones_timeline` is the milestones timeline. |
@@ -96,7 +95,7 @@ Run the steps in this order. Steps marked *diagnostic* only print reports. Steps
 4. `04_topics_maps_timeline.py`: `build_semantic_map`, `cluster_topics`, `assign_topic_labels`, then `03_classification.py assign_target_labels`, then `build_citation_network`, `build_timeline_data`, `build_artifact`. Diagnostic: `check_citation_density`.
 5. `05_llm_extraction.py` (a pilot on full texts; the analysis does not depend on it): `select_extraction_batch`, `fetch_pdfs`, `extract_text_docling`, `extract_llm`, `apply_extraction_results`. `watch_progress` monitors a running extraction.
 
-After the pipeline, run the analysis scripts from inside `code/revision/`: `python s1_topics.py`, `python s4_descriptives.py`, `python s5_diagnostics.py`, then `python validation.py check`. Do not run `validation.py sample`: it drew the fixed validation sample and would draw it again. `dashboard.py` rebuilds `docs/index.html`, and it also needs the paper's reference list, which is not in this repository.
+After the pipeline, run the analysis scripts from inside `code/revision/`: `python s1_topics.py`, `python s4_descriptives.py`, `python s5_diagnostics.py`, then `python validation.py check`. Do not run `validation.py sample`: it drew the fixed validation sample and would draw it again. `dashboard.py` rebuilds `docs/index.html` from the semantic map page that `build_artifact` writes and from the paper's reference list. Neither the page template that `build_artifact` fills in nor the reference list is in this repository, so the dashboard cannot be rebuilt from here; `docs/index.html` is the built copy.
 
 ### Search limits
 
