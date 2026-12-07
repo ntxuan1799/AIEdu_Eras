@@ -485,7 +485,6 @@ function msTip(r) {
       .filter(x => x[1]).map(x => [x[0], esc(x[1])]));
   }
   if (p && p[4] !== null) rows.push(['Citations (OpenAlex)', fmt(p[4])]);
-  rows.push(['In this review', p ? (p[5] ? 'Included study' : 'Retrieved, screened out') : 'Not among the retrieved records']);
   return T(esc(r[2]), rows);
 }
 // PNG at the size of the paper's file (5600 x 2119), always the light figure with every milestone shown
