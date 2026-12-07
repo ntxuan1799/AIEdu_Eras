@@ -1,0 +1,7 @@
+stage,records
+Records retrieved from OpenAlex,6112
+Foundational works added by hand,13
+Records after de-duplication,6048
+Records after relevance screening (off-topic removed),5563
+Included studies (SJR Q1 or Q2 venue),3268
+Included studies with a DOI for full-text retrieval (foundational works excluded),3249

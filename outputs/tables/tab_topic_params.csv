@@ -1,0 +1,17 @@
+Stage,Parameter,Value
+Embedding,Model,"all-MiniLM-L6-v2 (sentence-transformers), L2-normalised"
+Embedding,Input text,title + first 600 characters of abstract
+UMAP,n_neighbors,15
+UMAP,n_components,2 (library default)
+UMAP,min_dist,0.1
+UMAP,metric,cosine
+UMAP,random_state,42
+HDBSCAN,Implementation,"scikit-learn HDBSCAN, fitted on the 2-D UMAP coordinates"
+HDBSCAN,min_cluster_size,45
+HDBSCAN,min_samples,8
+HDBSCAN,metric,euclidean (default)
+HDBSCAN,cluster_selection_method,eom (default)
+Topic terms,Weighting,mean TF-IDF of member documents per cluster
+Topic terms,Vectoriser,"TfidfVectorizer: English stop words, 1-2-grams, min_df = 3, max_features = 6,000"
+Topic terms,Fitted on,title + full abstract of all clustered and noise documents
+Labelling,Merge,"HDBSCAN clusters 1, 2 and 8 merged by hand into Foundational AI/ML"

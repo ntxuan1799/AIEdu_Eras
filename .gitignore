@@ -1,0 +1,27 @@
+# secrets
+.env
+*.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# working files written by the pipeline and analysis scripts (abstracts, full texts, caches)
+scratchpad/
+code/data/
+code/revision/cache/
+code/revision/data/
+code/revision/figures/
+code/revision/tables/
+code/revision/text/
+code/revision/validation/
+code/revision/dashboard/
+code/revision/numbers_log.csv
+**/pdfs/*.pdf
+**/docling_output/
+*.npy
+*.npz
+*.pkl

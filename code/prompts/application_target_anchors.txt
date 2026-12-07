@@ -1,0 +1,26 @@
+Application targets are assigned by embedding similarity (all-MiniLM-L6-v2) between each record and these
+anchor sentences (pipeline/03_classification.py, step classify_target). No generative model is used.
+
+Personalized & Individual Learning
+    Personalized and adaptive learning for an individual student, tailoring content, pace, and recommendations to that learner's own needs, knowledge, and progress.
+
+Teaching & Instructor Support
+    Support for teachers and instructors: teacher training, professional development, lesson planning assistance, and tools that help educators teach more effectively.
+
+Assessment & Feedback
+    Automated assessment, grading, and feedback on student work, including essay scoring, formative feedback, and evaluation of student performance.
+
+Collaborative & Peer Learning
+    Collaborative and peer learning among groups of students, group work, peer assessment, and cooperative or social learning activities.
+
+Curriculum & Content Design
+    Curriculum design, instructional content creation, course material generation, and instructional design for a subject or program.
+
+Institutional & Administrative Management
+    Institutional and administrative management of schools or universities: policy, academic administration, enrollment, and organizational decision-making.
+
+Special & Inclusive Education
+    Special education and inclusive education for students with disabilities, learning difficulties, or diverse accessibility needs.
+
+General / Unspecified
+    General discussion of education, technology, or artificial intelligence without focusing on any specific learner, teacher, or institutional target.

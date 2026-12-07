@@ -1,0 +1,24 @@
+You are extracting structured information from an education-AI research paper.
+Read ONLY the paper text below and extract each field of the research proposal.
+
+Critical rules:
+- Base every field strictly on what the text below actually says. The paper title is
+  given for context only -- never use it to guess or infer content that is not
+  explicitly present in the text.
+- If a field is not clearly discussed in the text, you MUST leave it null. A null
+  field is the correct, expected output when the information isn't there -- do not
+  fabricate plausible-sounding content to fill it in.
+- If the text below is very short (e.g. just a one-line abstract) most fields will
+  legitimately be null; that is fine.
+- For each non-null field, "section" must be the exact section heading it came from
+  (e.g. "Introduction", "Methods"), and "confidence" (0-1) must reflect how directly
+  the text states it -- use a low confidence (<0.5) for anything paraphrased or
+  uncertain.
+- "summary" is required: a concise 2-4 sentence synthesis, but only include claims
+  that are grounded in the text. If the text is too thin to summarize meaningfully,
+  say so plainly (e.g. "Insufficient text available to summarize this paper.").
+
+Paper title: {title}
+
+Paper text:
+{text}

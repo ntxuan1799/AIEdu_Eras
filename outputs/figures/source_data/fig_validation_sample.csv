@@ -1,0 +1,11 @@
+dimension,level,corpus_n,sample_n,corpus_pct,sample_pct
+Era,Conceptual Foundations (1950–1965),5,1,0.2,0.2
+Era,Computer-Assisted Instruction (1965–1975),22,4,0.7,0.6
+Era,Intelligent Tutoring Systems (1975–1995),154,31,4.7,4.7
+Era,Adaptive and Web-Based Learning (1995–2010),464,93,14.2,14.2
+Era,Learning Analytics and Data Mining (2010–2015),322,65,9.9,9.9
+Era,Deep Learning and Multimodal AI in Education (2015–2022),1196,239,36.6,36.5
+Era,Generative AI and Agentic Learning (2022–2025),1105,221,33.8,33.8
+Track,AI in Education,1659,319,50.8,48.8
+Track,Education,1067,225,32.6,34.4
+Track,Technology in Education,542,110,16.6,16.8

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="python-export" version="24.0.0">
+  <diagram id="prisma-2020-flow" name="PRISMA 2020 Flow Diagram">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1"
+        arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="2168" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n101" value="PRISMA 2020 Flow Diagram" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontColor=#1F3A5F;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="90" y="20" width="900" height="50" as="geometry"/></mxCell>
+        <mxCell id="n102" value="Systematic Literature Review: The Purpose of Education in the Generative-AI Era" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="90" y="70" width="1360" height="30" as="geometry"/></mxCell>
+        <mxCell id="n103" value="Source: OpenAlex, a single bibliographic database. Records were searched, deduplicated, screened for relevance and publication quality, and assessed for eligibility before being included." style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1"><mxGeometry x="90" y="100" width="1360" height="40" as="geometry"/></mxCell>
+        <mxCell id="n104" value="Identification of studies via search strategy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0A63C;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=15;spacing=6;lineSpacing=50;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="150" y="175" width="1360" height="55" as="geometry"/></mxCell>
+        <mxCell id="n105" value="Records identified from:
+
+OpenAlex database search
+35 phrases across 3 strategies
+
+(n = 6,112)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="150" y="260" width="640" height="221.0" as="geometry"/></mxCell>
+        <mxCell id="n106" value="Records identified from:
+
+Other sources
+Manually curated foundational works
+
+(n = 13)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="840" y="260" width="670" height="221.0" as="geometry"/></mxCell>
+        <mxCell id="n107" value="Records removed before screening:
+
+Duplicate records removed
+(OpenAlex ID, then DOI or title + year)
+
+(n = 77)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="150" y="536.0" width="1360" height="221.0" as="geometry"/></mxCell>
+        <mxCell id="n108" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n105" target="n107"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n109" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n106" target="n107"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n110" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#AFC6E3;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="20" y="260" width="100" height="497.0" as="geometry"/></mxCell>
+        <mxCell id="n111" value="IDENTIFICATION" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#000000;fontStyle=1;rotation=-90;" vertex="1" parent="1"><mxGeometry x="20" y="260" width="100" height="497.0" as="geometry"/></mxCell>
+        <mxCell id="n112" value="Records screened
+
+(n = 6,048)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="150" y="812.0" width="640" height="221.0" as="geometry"/></mxCell>
+        <mxCell id="n113" value="Records excluded:
+
+No education-relevance signal
+(classified “Off-topic”)
+
+(n = 485)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="840" y="812.0" width="670" height="221.0" as="geometry"/></mxCell>
+        <mxCell id="n114" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n107" target="n112"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n115" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n112" target="n113"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n116" value="Reports assessed for eligibility
+
+Classified as AI in Education,
+Education, or Technology in
+Education (priority: AI first)
+
+(n = 5,563)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="150" y="1088.0" width="640" height="246.5" as="geometry"/></mxCell>
+        <mxCell id="n117" value="Reports excluded:
+
+Below publication-quality
+threshold (SJR Q3, Q4, unrated)
+
+(n = 2,295)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="840" y="1088.0" width="670" height="246.5" as="geometry"/></mxCell>
+        <mxCell id="n118" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n112" target="n116"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n119" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n116" target="n117"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n120" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#AFC6E3;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="20" y="812.0" width="100" height="522.5" as="geometry"/></mxCell>
+        <mxCell id="n121" value="SCREENING" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#000000;fontStyle=1;rotation=-90;" vertex="1" parent="1"><mxGeometry x="20" y="812.0" width="100" height="522.5" as="geometry"/></mxCell>
+        <mxCell id="n122" value="Studies included in review
+(SJR Q1 or Q2 only)
+
+(n = 3,268)
+
+AI in Education: 1,659
+Education (theory/pedagogy): 1,067
+Technology in Education: 542" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="150" y="1389.5" width="640" height="272.0" as="geometry"/></mxCell>
+        <mxCell id="n123" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n116" target="n122"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n124" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#AFC6E3;strokeColor=#000000;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=17;spacing=6;lineSpacing=50;" vertex="1" parent="1"><mxGeometry x="20" y="1389.5" width="100" height="272.0" as="geometry"/></mxCell>
+        <mxCell id="n125" value="INCLUDED" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#000000;fontStyle=1;rotation=-90;" vertex="1" parent="1"><mxGeometry x="20" y="1389.5" width="100" height="272.0" as="geometry"/></mxCell>
+        <mxCell id="n126" value="Additional filter, full-text extraction only:
+DOI present, SJR Q1/Q2, not tagged “Foundational.”
+Narrows a downstream analysis only; it does not change the n = 3,268 corpus above.
+
+(n = 3,249 eligible for full-text extraction)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8A8A8A;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=14;spacing=6;lineSpacing=50;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="150" y="1711.5" width="1360" height="173.0" as="geometry"/></mxCell>
+        <mxCell id="n127" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.8;endArrow=block;" edge="1" parent="1" source="n122" target="n126"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n128" value="Chosen independently for illustration: companion timeline, “Three Parallel Timelines, One Story”
+(Impact of AI on Education 21, Integration of AI into Education 28, Advancement in Computing &amp;
+the Internet 16). Selected for lasting citation impact within each field. The 16 in Advancement in
+Computing &amp; the Internet are general computing-history landmarks outside the education-focused search.
+
+(n = 65 milestones)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8A8A8A;strokeWidth=1.6;arcSize=6;align=center;verticalAlign=middle;fontSize=14;spacing=6;lineSpacing=50;dashed=1;dashPattern=6 4;" vertex="1" parent="1"><mxGeometry x="150" y="1914.5" width="1360" height="194.0" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

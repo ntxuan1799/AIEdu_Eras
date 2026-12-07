@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "Artificial intelligence in education research, 1950–2025: code and data for a scoping review"
+authors:
+  - family-names: Nguyen
+    given-names: Xuan
+repository-code: "https://github.com/ntxuan1799/AIEdu_Eras"
+url: "https://ntxuan1799.github.io/AIEdu_Eras/"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: 2026-12-07
+keywords:
+  - artificial intelligence in education
+  - scoping review
+  - OpenAlex
+  - topic modelling
