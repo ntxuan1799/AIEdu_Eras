@@ -43,7 +43,7 @@ Adjacent periods share their boundary year, and a study from a boundary year cou
 | `code/prompts/` | The prompts for the LLM extraction, and the anchor sentences for the application-target classifier. |
 | `validation/validation_sample.csv` | The 654 studies drawn for manual validation (20% of the included studies, stratified by era, random seed 42). |
 | `validation/validation_allocation.csv` | Number of studies sampled per era. |
-| `outputs/figures/` | Every figure as PDF and PNG, with the data behind each one in `source_data/`. `fig_milestones_timeline` is the milestones timeline. `fig_semantic_map` is the semantic map as drawn in the dashboard's Semantic map view, coloured by track, with the same coordinates as `source_data/fig_semantic_map.csv`; `s1_topics.py` draws an earlier version coloured by topic cluster. `fig_purposes_research_questions.drawio` is the draw.io source of the diagram mapping the purposes of education to the research questions (open it at app.diagrams.net). |
+| `outputs/figures/` | Every figure as PDF and PNG, with the data behind each one in `source_data/`. `fig_milestones_timeline` is the milestones timeline. `fig_purposes_research_questions.drawio` is the draw.io source of the diagram mapping the purposes of education to the research questions (open it at app.diagrams.net). |
 | `outputs/tables/` | The data behind each table, as CSV. The search-phrase table is `data/search_phrases.csv`. |
 | `supplementary/PRISMA-ScR_checklist.pdf` | The completed PRISMA-ScR checklist (Tricco et al., 2018). |
 
