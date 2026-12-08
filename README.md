@@ -39,7 +39,7 @@ Adjacent periods share their boundary year, and a study from a boundary year cou
 | `data/milestones.csv` | The 65 milestone works that define the eras: lane, year, short name and source. |
 | `data/prisma_counts.csv` | Record counts at each stage of the PRISMA flow. |
 | `code/pipeline/` | The pipeline, one file per stage. |
-| `code/revision/` | Analysis scripts for the figures, tables, validation sample and dashboard. |
+| `code/analysis/` | Analysis scripts for the figures, tables, validation sample and dashboard. |
 | `code/prompts/` | The prompts for the LLM extraction, and the anchor sentences for the application-target classifier. |
 | `validation/validation_sample.csv` | The 654 studies drawn for manual validation (20% of the included studies, stratified by era, random seed 42). |
 | `validation/validation_allocation.csv` | Number of studies sampled per era. |
@@ -69,7 +69,7 @@ The released files in `data/` are the records this review used, and you can chec
 
 First, stage 1 queries OpenAlex. OpenAlex changes daily, so a new run returns a different set of records, and it overwrites the working files. Stage 1 is listed for transparency; re-run it only to build a new corpus, not to reproduce this one.
 
-Second, the scripts read and write their working files in `code/data/`, which is not in the repository because it holds abstracts and full texts. The only way to create it is to run stages 1–4 in order. The analysis scripts in `code/revision/` read the same folder, so they fail with a file-not-found error until the pipeline has run.
+Second, the scripts read and write their working files in `code/data/`, which is not in the repository because it holds abstracts and full texts. The only way to create it is to run stages 1–4 in order. The analysis scripts in `code/analysis/` read the same folder, so they fail with a file-not-found error until the pipeline has run.
 
 The code was run with Python 3.12.7 on Windows 11:
 
@@ -95,7 +95,7 @@ Run the steps in this order. Steps marked *diagnostic* only print reports. Steps
 4. `04_topics_maps_timeline.py`: `build_semantic_map`, `cluster_topics`, `assign_topic_labels`, then `03_classification.py assign_target_labels`, then `build_citation_network`, `build_timeline_data`, `build_artifact`. Diagnostic: `check_citation_density`.
 5. `05_llm_extraction.py` (a pilot on full texts; the analysis does not depend on it): `select_extraction_batch`, `fetch_pdfs`, `extract_text_docling`, `extract_llm`, `apply_extraction_results`. `watch_progress` monitors a running extraction.
 
-After the pipeline, run the analysis scripts from inside `code/revision/`: `python s1_topics.py`, `python s4_descriptives.py`, `python s5_diagnostics.py`, then `python validation.py check`. Do not run `validation.py sample`: it drew the fixed validation sample and would draw it again. `dashboard.py` rebuilds `docs/index.html` from the semantic map page that `build_artifact` writes and from the paper's reference list. Neither the page template that `build_artifact` fills in nor the reference list is in this repository, so the dashboard cannot be rebuilt from here; `docs/index.html` is the built copy.
+After the pipeline, run the analysis scripts from inside `code/analysis/`: `python topics.py`, `python descriptives.py`, `python diagnostics.py`, then `python validation.py check`. Do not run `validation.py sample`: it drew the fixed validation sample and would draw it again. `dashboard.py` rebuilds `docs/index.html` from the semantic map page that `build_artifact` writes and from the paper's reference list. Neither the page template that `build_artifact` fills in nor the reference list is in this repository, so the dashboard cannot be rebuilt from here; `docs/index.html` is the built copy.
 
 ### Search limits
 

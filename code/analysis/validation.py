@@ -17,7 +17,7 @@ import sys
 
 
 # ============================================================================================================
-# STEP: sample   (was s3_validation_sample.py)
+# STEP: sample
 # ============================================================================================================
 def step_sample():
     """Section 3: classifier branch counts, and the stratified 20% validation sample (blind file + key).
@@ -185,7 +185,7 @@ Sample size: 20% of the 3,268 included records = 654, allocated to eras in propo
 def step_check():
     """Validate automated labels against the human-coded 20% sample.
 
-Usage (from revision/):  python validation.py check [coded_file.csv]
+Usage (from analysis/):  python validation.py check [coded_file.csv]
   default coded file: validation_sample_blind.csv (filled in by coder 1 and coder 2)
 
 Reads

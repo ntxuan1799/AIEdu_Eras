@@ -1,4 +1,4 @@
-"""Shared loaders, era rule, palette and output helpers for the revision outputs.
+"""Shared loaders, era rule, palette and output helpers for the analysis outputs.
 
 Run every script with `python -I <script>` from this folder: scratchpad/inspect.py
 shadows the stdlib `inspect` module and breaks numpy if scratchpad/ is on sys.path.
@@ -19,7 +19,7 @@ REV = Path(__file__).resolve().parent
 
 
 def out(name):
-    """Path for an output or intermediate file, routed into a subfolder of revision/ by its name."""
+    """Path for an output or intermediate file, routed into a subfolder of analysis/ by its name."""
     name = str(name)
     ext = name.rsplit(".", 1)[-1].lower()
     if name.startswith("validation_"):

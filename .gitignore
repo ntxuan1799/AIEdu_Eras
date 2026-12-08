@@ -12,14 +12,14 @@ __pycache__/
 # working files written by the pipeline and analysis scripts (abstracts, full texts, caches)
 scratchpad/
 code/data/
-code/revision/cache/
-code/revision/data/
-code/revision/figures/
-code/revision/tables/
-code/revision/text/
-code/revision/validation/
-code/revision/dashboard/
-code/revision/numbers_log.csv
+code/analysis/cache/
+code/analysis/data/
+code/analysis/figures/
+code/analysis/tables/
+code/analysis/text/
+code/analysis/validation/
+code/analysis/dashboard/
+code/analysis/numbers_log.csv
 **/pdfs/*.pdf
 **/docling_output/
 *.npy

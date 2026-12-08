@@ -232,7 +232,7 @@ para = (
     f"(Education) and {med_track.iloc[2]:.0f} (Technology in Education); Table~\\ref{{tab:top_cited}} lists "
     f"the ten most-cited studies.\n")
 write("para_descriptives.tex", para)
-flush_numbers("s4_descriptives.py")
+flush_numbers("descriptives.py")
 print(yr.tail(8).to_string())
 print(tc.to_string())
 print(ced.to_string())

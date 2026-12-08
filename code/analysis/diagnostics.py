@@ -164,8 +164,8 @@ dup = g[g["size"] > 1]
 ov = dup.groupby("strands").agg(groups=("size", "size"), records=("size", "sum")).reset_index()
 ov["removed_as_duplicates"] = ov["records"] - ov["groups"]
 ov.to_csv(out("strand_overlap_duplicates.csv"), index=False)
-record("5", "duplicate groups (DOI or title+year) in pre-dedup set", len(dup), "s5_diagnostics.py union-find")
-record("5", "records removed as duplicates", int(ov["removed_as_duplicates"].sum()), "s5_diagnostics.py")
+record("5", "duplicate groups (DOI or title+year) in pre-dedup set", len(dup), "diagnostics.py union-find")
+record("5", "records removed as duplicates", int(ov["removed_as_duplicates"].sum()), "diagnostics.py")
 
 # ---------------------------------------------------------------- paragraph
 worst = era_tab.sort_values("% removed", key=lambda s: s.astype(float), ascending=False).head(2)
@@ -183,7 +183,7 @@ para = (
     f"Records returned under the same OpenAlex identifier by more than one phrase or round were dropped at "
     f"retrieval without being logged, so the full overlap between strands cannot be reported.\n")
 write("para_search_diagnostics.tex", para)
-flush_numbers("s5_diagnostics.py")
+flush_numbers("diagnostics.py")
 print(py.to_string())
 print(xt.to_string())
 print(era_tab.to_string())

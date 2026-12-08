@@ -63,8 +63,8 @@ prob = hd.probabilities_
 agree = pd.crosstab(raw, ref)
 n_raw = len(set(raw)) - (1 if -1 in raw else 0)
 mismatch = int(sum(1 for r, t in zip(raw, ref) if (r == -1) != (t == "Unclustered")))
-record("1", "raw HDBSCAN clusters (rerun on stored coords)", n_raw, "s1_topics.py rerun HDBSCAN(45,8)")
-record("1", "records whose noise status differs between rerun and stored labels", mismatch, "s1_topics.py")
+record("1", "raw HDBSCAN clusters (rerun on stored coords)", n_raw, "topics.py rerun HDBSCAN(45,8)")
+record("1", "records whose noise status differs between rerun and stored labels", mismatch, "topics.py")
 
 # ---------------------------------------------------------------- DBCV (Moulavi et al., 2014)
 def dbcv(Xa, lab):
@@ -151,7 +151,7 @@ q["coherence_npmi"] = float(np.mean(npmi_per))
 allw = [w for ws in top25u.values() for w in ws]
 q["topic_diversity_top25"] = len(set(allw)) / len(allw)
 for k, v in q.items():
-    record("1", k, round(v, 4) if isinstance(v, float) else v, SRC_MAP + "; s1_topics.py")
+    record("1", k, round(v, 4) if isinstance(v, float) else v, SRC_MAP + "; topics.py")
 
 # per-cluster quality
 rows = []
@@ -283,7 +283,7 @@ for s in (42, 43, 44, 45, 46):
 # does the seed-42 recomputation reproduce the stored map? (Procrustes disparity, 0 = identical)
 from scipy.spatial import procrustes
 _, _, disp42 = procrustes(X, seed_coords[42])
-record("1", "Procrustes disparity stored map vs recomputed UMAP seed 42", round(disp42, 4), "s1_topics.py")
+record("1", "Procrustes disparity stored map vs recomputed UMAP seed 42", round(disp42, 4), "topics.py")
 
 rb = pd.DataFrame(rob)
 rb.to_csv(out("tab_cluster_robustness.csv"), index=False)
@@ -480,7 +480,7 @@ para2 = ("Fig.~\\ref{fig:cluster_era} shows the share of each era's studies fall
          f"{ERA_FULL['Adaptive/Web']} era ({ERA_YEARS['Adaptive/Web'].replace('–', '--')}).\n")
 write("para_cluster_era.tex", para2)
 
-flush_numbers("s1_topics.py")
+flush_numbers("topics.py")
 print(json.dumps(q, indent=1))
 print(qc.to_string())
 print(rb.to_string())

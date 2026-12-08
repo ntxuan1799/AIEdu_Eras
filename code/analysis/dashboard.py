@@ -1,6 +1,6 @@
 """Interactive dashboard: builds dashboard/data.json from the corpus and a single-file standalone copy.
 
-Usage (from revision/):  python dashboard.py
+Usage (from analysis/):  python dashboard.py
 Writes
   dashboard/data.json                         data the page loads (published next to dashboard/index.html)
   dashboard/semantic_map.html                 semantic map and citation network for the page's two extra view tabs
