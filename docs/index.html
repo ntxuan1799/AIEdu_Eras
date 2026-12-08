@@ -7,7 +7,7 @@
 <style>
 /* VOICE work: a journal's interactive supplement, read by researchers
    IDEA the review's own figures, made live: every chart filters every other, like a BI report
-   PICTURE the semantic map of 3,268 studies, with the yearly output chart above it
+   PICTURE the yearly output of 3,268 studies by track, with the topic and target heatmaps below it
    COLOUR white ground, near-black ink, the paper's Okabe-Ito colours for data; dark theme the same at night
    TYPE system sans-serif; sizes, buttons and status text follow the interactive-dashboard-builder pattern
    LAYOUT finding + key figures, one filter row, then charts in two columns; one column below 900px */
@@ -118,7 +118,7 @@ body[data-mode=dark] .f input,body[data-mode=dark] .f select,body[data-mode=dark
   <button id="theme" type="button" aria-label="Switch colour theme">Light mode</button>
   <p class="eyebrow">Supplementary material</p>
   <h1>Artificial intelligence in education research, 1950–2025: interactive supplement</h1>
-  <p class="lede">This supplement accompanies the scoping review and covers the 3,268 included studies published in journals ranked Q1 or Q2 by the Scimago Journal Rank (SJR). It offers three views. In the dashboard all panels are linked: selecting a year range, a bar, a heatmap cell, a country or a region of the semantic map filters every other panel, and the summary figures update to the current selection. The semantic map positions studies by the similarity of their titles and abstracts, and the citation network shows the citation links among the included studies over time.</p>
+  <p class="lede">This supplement accompanies the scoping review and covers the 3,268 included studies published in journals ranked Q1 or Q2 by the Scimago Journal Rank (SJR). It offers three views. In the dashboard all panels are linked: selecting a year range, a bar, a heatmap cell or a country filters every other panel, and the summary figures update to the current selection. The semantic map positions studies by the similarity of their titles and abstracts, and the citation network shows the citation links among the included studies over time.</p>
   <div class="kpis" id="kpis"></div>
   <nav class="views" role="tablist" aria-label="Views">
     <button type="button" role="tab" data-view="dash" aria-selected="true">Dashboard</button>
@@ -144,9 +144,6 @@ body[data-mode=dark] .f input,body[data-mode=dark] .f select,body[data-mode=dark
 <div class="wrap" id="dashMain"><main>
   <div class="load" id="load">Loading data and charts…</div>
   <section class="card"><h2>Annual Number of Studies by Research Track</h2><p>Included studies per publication year, stacked by track. Numbers above the bars identify the seven eras (see the era definitions below). Drag across the bars to set a year range, or click a bar to select its era.</p><div class="plot" id="trend"></div></section>
-  <section class="card"><h2>Semantic Map of the Included Studies</h2><p>Each point is one study, positioned by the similarity of its title and abstract (sentence embeddings projected to two dimensions with Uniform Manifold Approximation and Projection). Point size increases with citation count. Draw a box or lasso to filter the other panels; double-click to clear. Studies outside the current filters are shown in grey.</p>
-    <div class="filters" style="margin-bottom:6px"><label class="f">Colour points by<select id="colourby"><option value="topic">Topic cluster</option><option value="track">Track</option><option value="era">Era</option></select></label></div>
-    <div class="plot" id="map"></div></section>
   <section class="card"><h2>Topic Clusters by Era</h2><p>Percentage of each era's studies assigned to each topic cluster; each column sums to 100%. Click a cell to filter.</p><div class="plot" id="heat"></div></section>
   <section class="card"><h2>Application Targets by Era</h2><p>Percentage of each era's studies assigned to each application target; each column sums to 100%. Click a cell to filter.</p><div class="plot" id="tgt"></div></section>
   <section class="card"><h2>Research Track Composition of Each Topic Cluster</h2><p>Percentage of each cluster's studies in each research track. Click a segment to filter by cluster and track.</p><div class="plot" id="ctrack"></div></section>
@@ -170,12 +167,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const fmt = n => n.toLocaleString('en-US');
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
 const PAL = ['#0072B2','#E69F00','#009E73','#D55E00','#56B4E9','#CC79A7'];
-const KEY_TOPICS = ['General Education, Innovation & Pedagogy','Learning Analytics & Educational Data Mining','Generative AI in Higher Education','Computer-Assisted Instruction & Learning Outcomes','Intelligent Tutoring Systems','Chatbots & Conversational Agents in Education'];
-const ERA_RAMP = ['#c6dbef','#9ecae1','#6baed6','#4292c6','#2171b5','#08519c','#08306b'];
 // toolbar: only 'Download plot as a PNG' (three times screen resolution); selecting still works by dragging on the chart
 const CFG = {displaylogo:false, responsive:true, modeBarButtons:[['toImage']], toImageButtonOptions:{format:'png', scale:3, filename:'ai_in_education_chart'}};
 
-let D, R, N, E, S, minY, maxY, colourBy = 'topic';
+let D, R, N, E, S, minY, maxY;
 
 const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
 function base(h, extra) {
@@ -199,7 +194,6 @@ function pass(i, ...sk) {
   if (!skip('g') && S.g !== null && R.g[i] !== S.g) return false;
   if (!skip('n') && S.n !== null && R.n[i] !== S.n) return false;
   if (S.b !== null && R.b[i] !== S.b) return false;
-  if (!skip('sel') && S.sel && !S.sel.has(i)) return false;
   if (S.q && !R.tl[i].includes(S.q)) return false;
   return true;
 }
@@ -254,41 +248,6 @@ function bindTip(id, build) {
   $(id).on('plotly_hover', ev => { const h = ev.points.length ? build(ev.points) : ''; if (h) showTip(h); else hideTip(); });
   $(id).on('plotly_unhover', hideTip);
 }
-function tip(i) {
-  return T(esc(R.t[i]), [['Year', R.y[i]], ['Journal', esc(R.v[i] || '—')], ['First-author country', esc(R.n[i] || 'Not recorded')],
-    ['Track', esc(D.tracks[R.k[i]])], ['Topic cluster', esc(D.topics[R.c[i]])], ['Application target', esc(D.targets[R.g[i]])],
-    ['Study focus', R.b[i] ? 'Enabling-technology background' : 'Education'],
-    ['Citations (OpenAlex)', fmt(R.ci[i])]]);
-}
-
-function mapPlot() {
-  const F = new Set(idx('sel')), dimCol = css('--dim');
-  const groups = [];
-  const out = {x: [], y: [], i: []};
-  let key, names, cols;
-  if (colourBy === 'track') { key = i => R.k[i]; names = D.tracks; cols = PAL.slice(0, 3); }
-  else if (colourBy === 'era') { key = i => eraOf(R.y[i]); names = E.map((e, j) => (j + 1) + ' ' + e[1]); cols = ERA_RAMP; }
-  else {
-    const kt = KEY_TOPICS.map(t => D.topics.indexOf(t));
-    key = i => { const p = kt.indexOf(R.c[i]); return p >= 0 ? p : (R.c[i] === D.unclustered ? 7 : 6); };
-    names = KEY_TOPICS.concat(['Other topic clusters', 'Unclustered / Miscellaneous']); cols = PAL.concat(['#8f8f8f', '#c4c4c4']);
-  }
-  names.forEach(() => groups.push({x: [], y: [], i: [], s: []}));
-  for (let i = 0; i < N; i++) {
-    const tgt = F.has(i) ? groups[key(i)] : out;
-    tgt.x.push(R.x[i]); tgt.y.push(R.yy[i]); tgt.i.push(i);
-    if (tgt !== out) tgt.s.push(4 + Math.log1p(R.ci[i]) * 0.9);
-  }
-  const traces = [{type: 'scattergl', mode: 'markers', name: 'Outside the filters', x: out.x, y: out.y, customdata: out.i,
-    hoverinfo: 'none', marker: {color: dimCol, size: 4}}];
-  groups.forEach((g, j) => traces.push({type: 'scattergl', mode: 'markers', name: names[j], x: g.x, y: g.y, customdata: g.i,
-    hoverinfo: 'none', marker: {color: cols[j], size: g.s, opacity: .85, line: {width: .4, color: css('--bg')}}}));
-  Plotly.react('map', traces, base(560, {dragmode: 'lasso', showlegend: true, uirevision: 'map',
-    legend: {orientation: 'h', x: 0, y: -0.02, yanchor: 'top', font: {size: 13}, itemclick: false, itemdoubleclick: false},
-    margin: {l: 10, r: 10, t: 10, b: 10},
-    xaxis: {visible: false}, yaxis: {visible: false}}), CFG);
-}
-
 function shareHeat(el, F, rowsOf, rowNames, h, sel) {
   const z = rowNames.map(() => new Array(E.length).fill(0)), tot = new Array(E.length).fill(0);
   F.forEach(i => { const e = eraOf(R.y[i]); z[rowsOf(i)][e]++; tot[e]++; });
@@ -378,7 +337,6 @@ function chips() {
   if (S.g !== null) a.push([D.targets[S.g], () => { S.g = null; }]);
   if (S.n !== null) a.push([S.n, () => { S.n = null; }]);
   if (S.b !== null) a.push([S.b ? 'Enabling-technology background' : 'Education focus', () => { S.b = null; }]);
-  if (S.sel) a.push(['Map selection: ' + fmt(S.sel.size) + ' studies', () => { S.sel = null; }]);
   if (S.q) a.push(['Title contains “' + S.q + '”', () => { S.q = ''; }]);
   const box = $('active');
   box.innerHTML = a.length ? '<span class="lab">Filters:</span>' : '<span class="lab">No filters: showing all studies.</span>';
@@ -507,7 +465,7 @@ function milesPng() {
 function update() {
   const F = idx();
   kpis(F); chips(); syncControls();
-  trend(); mapPlot();
+  trend();
   shareHeat('heat', idx('c', 'year'), i => R.c[i], D.topics, 560, S.c);
   shareHeat('tgt', idx('g', 'year'), i => R.g[i], D.targets, 420, S.g);
   ctrack(); countries(); topTable(F); miles(); eraTable(F); valid(F);
@@ -518,7 +476,6 @@ function setEra(e) { S.y0 = E[e][0]; S.y1 = eraEnd(e); }
 function bind() {
   bindTip('trend', pts => { const y = pts[0].x, tot = pts.reduce((a, p) => a + p.y, 0);
     return T(String(y), pts.map(p => [D.tracks[p.curveNumber], studies(p.y)]).concat([['Total', studies(tot)], ['Era', eraName(eraOf(y))]])); });
-  bindTip('map', pts => tip(pts[0].customdata));
   ['heat', 'tgt'].forEach(id => bindTip(id, pts => { const [r, c] = pts[0].pointNumber; return $(id)._tips[r][c]; }));
   ['ctrack', 'ctry'].forEach(id => bindTip(id, pts => pts[0].customdata));
   bindTip('valid', pts => $('valid')._tips[pts[0].pointNumber]);
@@ -527,12 +484,6 @@ function bind() {
   $('trend').on('plotly_selected', ev => {
     if (ev && ev.range && ev.range.x) { S.y0 = Math.max(minY, Math.ceil(ev.range.x[0])); S.y1 = Math.min(maxY, Math.floor(ev.range.x[1])); if (S.y1 < S.y0) S.y1 = S.y0; update(); }
   });
-  $('map').on('plotly_selected', ev => {
-    if (!ev || !ev.points) return;
-    const s = new Set(ev.points.filter(p => p.curveNumber > 0).map(p => p.customdata));
-    S.sel = s.size ? s : null; update();
-  });
-  $('map').on('plotly_deselect', () => { if (S.sel) { S.sel = null; update(); } });
   $('heat').on('plotly_click', ev => { const p = ev.points[0]; const c = D.topics.indexOf(p.y); const e = +p.x - 1;
     const same = S.c === c && S.y0 === E[e][0] && S.y1 === eraEnd(e);
     if (same) { S.c = null; S.y0 = minY; S.y1 = maxY; } else { S.c = c; setEra(e); } update(); });
@@ -550,7 +501,6 @@ function bind() {
   $('country').addEventListener('change', () => { S.n = $('country').value || null; update(); });
   let qt = null;
   $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { S.q = $('q').value.trim().toLowerCase(); update(); }, 250); });
-  $('colourby').addEventListener('change', () => { colourBy = $('colourby').value; mapPlot(); });
   $('reset').addEventListener('click', () => { S = fresh(); update(); });
   $('theme').addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; document.body.dataset.mode = t;
     try { localStorage.setItem('aied-theme', t); } catch (e) {} themeLabel(); update();
@@ -580,7 +530,7 @@ const themeLabel = () => { $('theme').textContent = isDark() ? 'Light mode' : 'D
 document.body.dataset.mode = 'light';
 try { const t = localStorage.getItem('aied-theme'); if (t === 'dark') document.body.dataset.mode = 'dark'; } catch (e) {}
 themeLabel();
-const fresh = () => ({y0: minY, y1: maxY, tr: new Set([0, 1, 2]), c: null, g: null, n: null, b: null, q: '', sel: null});
+const fresh = () => ({y0: minY, y1: maxY, tr: new Set([0, 1, 2]), c: null, g: null, n: null, b: null, q: ''});
 
 function controls() {
   $('y0').min = $('y1').min = minY; $('y0').max = $('y1').max = maxY;
