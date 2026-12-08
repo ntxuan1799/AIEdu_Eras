@@ -43,8 +43,8 @@ Adjacent periods share their boundary year, and a study from a boundary year cou
 | `code/prompts/` | The prompts for the LLM extraction, and the anchor sentences for the application-target classifier. |
 | `validation/validation_sample.csv` | The 654 studies drawn for manual validation (20% of the included studies, stratified by era, random seed 42). |
 | `validation/validation_allocation.csv` | Number of studies sampled per era. |
-| `outputs/figures/` | Every figure as PDF and PNG, with the data behind each one in `source_data/`. `fig_milestones_timeline` is the milestones timeline. `fig_purposes_research_questions.drawio` is the draw.io source of the diagram mapping the purposes of education to the research questions (open it at app.diagrams.net). |
-| `outputs/tables/` | The data behind each table, as CSV. The search-phrase table is `data/search_phrases.csv`. |
+| `outputs/figures/` | The figures in the paper as PDF and PNG, with the data behind each one in `source_data/`. The PRISMA flow diagram and the research-question diagram are PNG files with their draw.io sources. `fig_milestones_timeline` is the milestones timeline. `fig_purposes_research_questions.png` is the diagram mapping the purposes of education to the research questions, and the `.drawio` file is its source (open it at app.diagrams.net). |
+| `outputs/tables/` | The data behind each table in the paper, as CSV: `tab_track_era` (included studies by era and track), `tab_countries` (most frequent countries), `tab_cluster_profile` (topic clusters, their sizes, keywords and most-cited studies), `tab_application_targets` (application targets), `tab_topic_params` (parameters of the semantic mapping and topic discovery) and `tab_cluster_robustness` (stability of the clusters under other HDBSCAN settings). The search-phrase table is `data/search_phrases.csv`; the era definitions are in the table above. |
 | `supplementary/PRISMA-ScR_checklist.pdf` | The completed PRISMA-ScR checklist (Tricco et al., 2018). |
 
 ## Data dictionary: `included_studies.csv`
