@@ -25,3 +25,8 @@ code/analysis/numbers_log.csv
 *.npy
 *.npz
 *.pkl
+
+# kept local during double-anonymised review (they name the author)
+LICENSE
+LICENSE-DATA
+CITATION.cff

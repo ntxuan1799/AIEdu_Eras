@@ -10,9 +10,7 @@ Under review at *Computers and Education: Artificial Intelligence*. The full ref
 
 ## Interactive dashboard
 
-Open https://ntxuan1799.github.io/AIEdu_Eras/ in a browser. You can filter the included studies by era, track, topic cluster, application target and country, explore the semantic map and the citation network, and download the milestones timeline as a PNG.
-
-The dashboard is a single file, `docs/index.html`, so you can also download it and open it locally. It loads the Plotly charting library from cdn.plot.ly, so it needs an internet connection.
+The dashboard is a single file, `docs/index.html`. Download it and open it in a browser. You can filter the included studies by era, track, topic cluster, application target and country, explore the semantic map and the citation network, and download the milestones timeline as a PNG. It loads the Plotly charting library from cdn.plot.ly, so it needs an internet connection.
 
 ## Eras
 
@@ -111,8 +109,8 @@ The foundational search was run separately, over 1945–1964, because this early
 
 ## Licences
 
-Code is released under the MIT licence (`LICENSE`). Data, figures and tables are released under CC BY 4.0 (`LICENSE-DATA`). The bibliographic metadata comes from OpenAlex, which releases it under CC0.
+The code will be released under the MIT licence, and the data, figures and tables under CC BY 4.0; the licence files will be added after peer review. The bibliographic metadata comes from OpenAlex, which releases it under CC0.
 
 ## Citation
 
-To cite the code and data, use GitHub's "Cite this repository" button, which reads `CITATION.cff`. Please also cite the paper once it is published.
+Citation details for the code, data and paper will be added after peer review.
