@@ -799,7 +799,7 @@ Writes progress checkpoints so a crash/rate-limit doesn't lose work.
         stage_a_authors_by_doi(rows)  # re-run: some rows just got a doi from stage C
         write_all(rows)  # checkpoint
 
-        stage_b_abstracts_by_doi(rows)
+        stage_b_abstracts_and_authors_by_doi(rows)
         wrote_final = write_all(rows)
 
         after = {
