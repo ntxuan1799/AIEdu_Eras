@@ -69,11 +69,13 @@ First, stage 1 queries OpenAlex. OpenAlex changes daily, so a new run returns a 
 
 Second, the scripts read and write their working files in `code/data/`, which is not in the repository because it holds abstracts and full texts. The only way to create it is to run stages 1–4 in order. The analysis scripts in `code/analysis/` read the same folder, so they fail with a file-not-found error until the pipeline has run.
 
-The code was run with Python 3.12.7 on Windows 11:
+The code was run with Python 3.12.7 on Windows 11, in two environments. `requirements.txt` covers pipeline stages 1–4 and every analysis script:
 
 ```
 pip install -r requirements.txt
 ```
+
+Stage 5, the full-text extraction, ran in a separate virtual environment, which has newer versions of numpy and pandas. Install it with `pip install -r requirements-extraction.txt`; it also needs a local Ollama server (0.34.1) with the model `qwen3:8b`.
 
 Set the environment variable `OPENALEX_MAILTO` to your e-mail address so that OpenAlex serves the requests from its polite pool. Each pipeline file holds one stage, and every step is a function. Run a step with:
 
