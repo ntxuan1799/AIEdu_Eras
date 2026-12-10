@@ -400,8 +400,9 @@ function syncControls() {
   document.querySelectorAll('.tg').forEach(b => b.setAttribute('aria-pressed', S.tr.has(+b.dataset.k)));
 }
 
-// ---- milestones: an exact copy of the paper's Fig. 3, drawn in the figure's own coordinates (2576 x 975)
-// Fig. 3 gives each era its own width; a year maps linearly inside its era.
+// ---- milestones: the screen version of the paper's Fig. 7, in its own coordinates (2576 x 975); the print version
+// (fig_timeline.py) uses the same eras and colours but re-stacks the labels so the text stays at 7 pt or more
+// Fig. 7 gives each era its own width; a year maps linearly inside its era.
 const F3 = {
   W: 2576, H: 975,
   BY: [1950, 1965, 1975, 1995, 2010, 2015, 2022, 2025],
@@ -413,11 +414,11 @@ const F3 = {
     [['Era 6', 'Generative AI &', 'Agentic', 'Learning'], '2022–Present']],
   LANE: [['Advancement in', 'Computing &', 'the Internet'], ['Integration of', 'AI into', 'Education'], ['Impact of AI', 'on Education']],
   CY: [300.1, 538.1, 806.3],
-  // label row of each milestone (row of milestones_65.csv): +n above the lane line, -n below, as placed in Fig. 3
+  // label row of each milestone (row of milestones_65.csv): +n above the lane line, -n below, as placed in the first version of the figure
   ROW: [1, -1, 2, -1, 1, -1, 1, -1, 2, 1, -1, -2, 1, 2, -1, -2,
     1, -1, 2, -1, 3, 1, 1, -1, 2, -2, 1, -1, 2, -2, 3, -1, 1, 2, -2, -3, 3, -1, 1, -2, 1, -1, 1, -1,
     1, -1, 1, -1, 1, -1, 2, -2, 1, -1, 1, 1, -1, -2, 1, -2, 2, 3, -1, -3, 1],
-  // SCHOLAR is Carbonell (1970); the first version of Fig. 3 misplaced it at 1978, so it sits above the line at 1970
+  // SCHOLAR is Carbonell (1970); the first version of the figure misplaced it at 1978, so it sits above the line at 1970
   YEAR: {},
 };
 const f3x = y => { let i = 0; while (i < 6 && y >= F3.BY[i + 1]) i++; return F3.BX[i] + (y - F3.BY[i]) / (F3.BY[i + 1] - F3.BY[i]) * (F3.BX[i + 1] - F3.BX[i]); };
@@ -459,7 +460,7 @@ function f3svg(dark, sel) {
 function miles() {
   const el = $('miles'); if (!el || !D.ms) return;
   const nInc = D.ms.filter(m => m[4]).length;
-  $('milesnote').textContent = `Fig. 3 of the paper: the ${D.ms.length} milestones used to define the eras, coloured by era. ` +
+  $('milesnote').textContent = `Fig. 7 of the paper: the ${D.ms.length} milestones used to define the eras, coloured by era. ` +
     `Hover over a point for the paper behind it (${D.ms.filter(m => m[5]).length} are in the retrieved records, ${D.ms.filter(m => m[5] && m[5][5]).length} of them included studies).`;
   el.innerHTML = f3svg(document.body.dataset.mode === 'dark', m => m.y >= S.y0 && m.y <= S.y1);
   const svg = el.firstChild; svg.removeAttribute('width'); svg.removeAttribute('height');
@@ -494,7 +495,7 @@ function milesPng() {
     const c = document.createElement('canvas'); c.width = 5600; c.height = Math.floor(F3.H * sc);
     const g = c.getContext('2d'); g.scale(sc, sc); g.drawImage(img, 0, 0);
     c.toBlob(async bl => {
-      const name = 'evolution_of_ai_in_education_fig3.png';
+      const name = 'evolution_of_ai_in_education_fig7.png';
       // inside the claude.ai viewer a page may only save through its downloads capability; the standalone file uses a plain link
       const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
       if (dl) { try { await dl.save({filename: name, data: bl}); } catch (e) {} return; }

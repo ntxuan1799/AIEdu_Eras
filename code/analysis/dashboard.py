@@ -53,7 +53,7 @@ data = {
     "unclustered": topics.index("Unclustered / Miscellaneous"),
     "rec": rec,
 }
-# The 65 milestones on the three timelines of Fig. 3 in the paper. Each row: lane, year, milestone, source, and the
+# The 65 milestones on the three timelines of Fig. 7 in the paper. Each row: lane, year, milestone, source, and the
 # title of the included study when the milestone is itself one (matched by hand in validation.MILESTONE_MATCH).
 from validation import MILESTONE_MATCH
 _ms = pd.read_csv(DATA / "milestones_65.csv")
@@ -70,7 +70,7 @@ for _i, _r in _ms.iterrows():
             _h = _h[_h["title"].str.strip() == _tt]
         assert len(_h) == 1, (_i, _tt)
         _t = _h["title"].iloc[0].strip()
-    # Fig. 3 prints "Felder-Silverman" with a hyphen; the CSV has an en dash
+    # The first version of the figure printed "Felder-Silverman" with a hyphen; the CSV has an en dash
     data["ms"].append([LANE_OF[_r["lane"]], int(_r["year"]), _r["milestone"].replace("–", "-"), _r["citation"], _t])
 assert len(data["ms"]) == 65 and sum(1 for m in data["ms"] if m[4]) == len(MILESTONE_MATCH)
 
