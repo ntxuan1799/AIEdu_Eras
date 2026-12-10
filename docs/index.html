@@ -400,8 +400,7 @@ function syncControls() {
   document.querySelectorAll('.tg').forEach(b => b.setAttribute('aria-pressed', S.tr.has(+b.dataset.k)));
 }
 
-// ---- milestones: the screen version of the paper's Fig. 7, in its own coordinates (2576 x 975); the print version
-// (fig_timeline.py) uses the same eras and colours but re-stacks the labels so the text stays at 7 pt or more
+// ---- milestones: an exact copy of the paper's Fig. 7, drawn in the figure's own coordinates (2576 x 975)
 // Fig. 7 gives each era its own width; a year maps linearly inside its era.
 const F3 = {
   W: 2576, H: 975,
