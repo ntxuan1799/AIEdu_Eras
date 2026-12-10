@@ -4,7 +4,7 @@ One file, one function per step. Run a step by name:
   python 01_retrieval.py <step> [arguments of that step]
 
 Steps:
-  scrape_aied                  Scrape AI-in-Education literature from OpenAlex (1950-2026) across several keyword queries.
+  scrape_aied                  Scrape AI-in-Education literature from OpenAlex (1950-2025) across several keyword queries.
   filter                       Exploratory first filter on OpenAlex concepts and title words (superseded by 03 classify_rule_based).
   concepts                     Diagnostic: count OpenAlex concepts in the output of filter.
   inspect_corpus               Diagnostic: print year and venue distributions of the retrieved records.
@@ -25,7 +25,7 @@ import sys
 # ============================================================================================================
 def step_scrape_aied():
     """
-Scrape AI-in-Education literature from OpenAlex (1950-2026) across several keyword queries.
+Scrape AI-in-Education literature from OpenAlex (1950-2025) across several keyword queries.
 Output: aied_papers.csv in the same directory.
 """
     import requests
@@ -60,7 +60,7 @@ Output: aied_papers.csv in the same directory.
     ]
 
     YEAR_FROM = 1950
-    YEAR_TO = 2026
+    YEAR_TO = 2025  # the review's period; the original run used 2026, which added one record (excluded: unranked venue)
     PER_PAGE = 100          # OpenAlex max per page
     MAX_PAGES_PER_KEYWORD = 3   # cap ~300 results/keyword to keep total manageable
     SLEEP_SEC = 0.25
@@ -840,7 +840,7 @@ kept out of that directory for safety.
     ]
 
     YEAR_FROM = 1950
-    YEAR_TO = 2026
+    YEAR_TO = 2025  # the review's period; the original run used 2026, which added one record (excluded: unranked venue)
     PER_PAGE = 100
     MAX_PAGES_PER_KEYWORD = 3
     SLEEP_SEC = 0.25

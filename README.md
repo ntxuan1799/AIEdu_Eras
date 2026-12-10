@@ -99,7 +99,7 @@ After the pipeline, run the analysis scripts from inside `code/analysis/`: `pyth
 
 ### Search limits
 
-The review covers 1950–2025. The main AI in education search (15 phrases) and the education-innovation search (10 phrases) queried OpenAlex over 1950–2026 and kept up to 300 records per phrase (three pages of 100). Together they returned the 6,112 records. Some 2026 records were retrieved, but none is among the included studies, which run from 1950 to 2025.
+The review covers 1950–2025. The main AI in education search (15 phrases) and the education-innovation search (10 phrases) queried OpenAlex over 1950–2025 and kept up to 300 records per phrase (three pages of 100). Together they returned the 6,112 records. The original run used an upper limit of 2026, which added one 2026 record; it was excluded because its venue has no SJR ranking, and `data/search_phrases.csv` keeps the years as run. The code now uses 2025, the review's period.
 
 The foundational search was run separately, over 1945–1964, because this early work predates the term "AI in education" and the main phrases miss it. Its 10 phrases kept up to 200 records per phrase (two pages of 100). These candidates did not enter the screening stages. Instead, 8 works were selected from them by hand and 5 more were added by hand; two of these (the Dartmouth proposal and Crowder, 1959) are not indexed in OpenAlex. These 13 works date from 1950 to 1964.
 
