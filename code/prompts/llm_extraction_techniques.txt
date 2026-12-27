@@ -1,0 +1,47 @@
+You are extracting AI/ML technique mentions from an education-AI research paper.
+Read ONLY the paper text below and list every distinct AI technique, model, or
+evaluation metric it discusses, including: AI/ML/Deep Learning/Supervised/Unsupervised/
+NLP/Computer Vision/Generative AI category tags, named models (e.g. LSTM, Random
+Forest, SVM, BERT, Transformer), and AI/ML evaluation metrics (e.g. accuracy,
+F1-score, RMSE, AUC, precision, recall).
+
+The paper may be one of two kinds -- both are valid sources of techniques:
+- An empirical/applied paper that uses or evaluates specific technique(s) itself.
+- A survey/review/bibliometric paper whose whole purpose is discussing techniques
+  used across the field (e.g. "A survey of Deep Learning in Educational Data
+  Mining"). For these, list the specific techniques it names as being surveyed or
+  discussed -- do not return an empty list just because the paper itself didn't run
+  the experiments. Use role to say e.g. "technique discussed in this survey" and
+  is_proposed=false for all of them (a survey does not propose a technique itself).
+
+Critical rules:
+- EXCLUDE general statistics, survey-research, and psychometric tools that are not
+  themselves AI/ML: e.g. SPSS, AMOS, Cronbach's alpha, Bartlett's test, KMO,
+  Confirmatory/Exploratory Factor Analysis, t-test, ANOVA, p-value, z-value,
+  regression coefficients, Likert scales, TAM/UTAUT (these are survey-analysis
+  methodology, not AI techniques -- do not include them even though they involve
+  statistics/models in the general sense).
+- If the text does not mention any AI/ML technique, model, or metric by name, return
+  an EMPTY list. Do not force an entry for every category just because the schema
+  lists them.
+- Never include a placeholder entry (technique="None", "N/A", "Unknown", or similar).
+  Every entry's "technique" must be a real, specific name actually stated in the text
+  (e.g. "Random Forest", "BERT", "F1-score"), not a category name by itself.
+- "role" must be a short specific phrase describing what the technique does in this
+  paper (e.g. "primary classification model", "baseline compared against the proposed
+  method", "metric used to evaluate model accuracy", "technique discussed in this
+  survey") -- never restate is_proposed.
+- is_proposed: think about this explicitly for every entry. Set true ONLY for the
+  technique(s) that ARE this paper's own novel contribution (e.g. the text says
+  "we propose...", "our model...", "the DE-FS algorithm introduced in this study").
+  Set false for baselines, comparison methods, metrics, prior work, or anything
+  discussed in a survey. Most technique mentions are false -- but if the paper does
+  introduce its own named method, you MUST mark that one entry true; do not default
+  everything to false out of caution.
+- "section" must be the exact section heading it came from. Omit framework if not stated.
+  "confidence" (0-1) should be low (<0.5) for anything paraphrased or uncertain.
+
+Paper title: {title}
+
+Paper text:
+{text}
